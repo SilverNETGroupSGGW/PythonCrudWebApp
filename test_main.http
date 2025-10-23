@@ -1,0 +1,70 @@
+# Test your FastAPI endpoints
+
+### Test głównego endpointu
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+###
+
+### Test health check
+GET http://127.0.0.1:8000/api/v1/health
+Accept: application/json
+
+###
+
+### Test powitania użytkownika
+GET http://127.0.0.1:8000/api/v1/hello/User
+Accept: application/json
+
+###
+
+### Test dodania nowego itemu
+POST http://127.0.0.1:8000/api/v1/items/
+Content-Type: application/json
+
+{
+  "name": "Przykładowy item",
+  "description": "To jest opis przykładowego itemu",
+  "price": 19.99,
+  "tax": 3.99
+}
+
+###
+
+### Test pobrania wszystkich itemów
+GET http://127.0.0.1:8000/api/v1/items/
+Accept: application/json
+
+###
+
+### Test pobrania itemu po ID
+GET http://127.0.0.1:8000/api/v1/items/1
+Accept: application/json
+
+###
+
+### Test aktualizacji itemu
+PUT http://127.0.0.1:8000/api/v1/items/1
+Content-Type: application/json
+
+{
+  "name": "Zaktualizowany item",
+  "price": 25.99
+}
+
+###
+
+### Test usunięcia itemu
+DELETE http://127.0.0.1:8000/api/v1/items/1
+Accept: application/json
+
+###
+
+### Test dokumentacji Swagger UI
+# Otwórz w przeglądarce: http://127.0.0.1:8000/swagger
+
+### Test dokumentacji ReDoc
+# Otwórz w przeglądarce: http://127.0.0.1:8000/redoc
+
+### Test OpenAPI schema
+# Otwórz w przeglądarce: http://127.0.0.1:8000/openapi.json
